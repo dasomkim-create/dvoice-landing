@@ -27,7 +27,7 @@ a:hover{color:#2138B5;}
       <div style="min-width:0;">
         <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">D voice 안심병원</div>
         <h1 data-reveal="" data-delay="80" style="margin:16px 0 0;font-size:clamp(34px,4.6vw,54px);line-height:1.3;font-weight:700;letter-spacing:-0.035em;text-wrap:balance;">D voice 안심병원, 기록을 남기고 보여주는 병원의 표시</h1>
-        <p data-reveal="" data-delay="160" style="margin:22px 0 0;font-size:18px;line-height:1.7;color:#4E5968;max-width:600px;">기록이 병원만 보는 것이면 환자에게는 감시입니다. 환자에게도 열려 있으면 약속이 됩니다. 네 가지 약속을 지키는 병원에 안심병원 표시가 발급되고, 발급 기준은 D voice 데이터로 자동 확인됩니다.</p>
+        <p data-reveal="" data-delay="160" style="margin:22px 0 0;font-size:18px;line-height:1.7;color:#4E5968;max-width:600px;">상담 · 진료 기록을 환자가 요청하면 보여주는 병원에 안심병원 표시를 드립니다. 네 가지 약속과 다섯 가지 발급 기준은 D voice 데이터로 자동 확인됩니다.</p>
         <div data-reveal="" data-delay="240" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;">
           <button type="button" onClick="{{ toCrit }}" style="height:56px;padding:0 24px;border:none;border-radius:16px;background:#2B45D4;color:#fff;font:inherit;font-weight:600;font-size:17px;cursor:pointer;transition:translate 260ms cubic-bezier(0.22,1,0.36,1),filter 260ms;" style-hover="translate:0 -2px;filter:brightness(1.06);" style-active="transform:scale(0.97);">발급 기준 보기</button>
           <a href="Contact.dc.html" style-hover="background:#EEF0F3;color:#191F28;" style="height:56px;padding:0 22px;display:flex;align-items:center;border-radius:16px;background:#F7F8FA;color:#4E5968;font-weight:600;font-size:17px;transition:background 200ms,color 200ms;">2주 콜 진단 신청</a>
@@ -100,7 +100,7 @@ a:hover{color:#2138B5;}
   <section style="padding:clamp(80px,10vw,120px) 24px;display:flex;justify-content:center;">
     <div style="width:100%;max-width:1120px;">
       <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">안심과 보안</div>
-      <h2 data-reveal="" data-delay="80" style="margin:14px 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">기록은 병원 안에서, 정해진 방식으로만</h2>
+      <h2 data-reveal="" data-delay="80" style="margin:14px 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">의료 데이터 수준의 보안을 지킵니다</h2>
       <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;">
         <sc-for list="{{ secPairs }}" as="sp" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
         <sc-for list="{{ sp }}" as="s" hint-placeholder-count="4">
@@ -163,12 +163,12 @@ class Component extends DCLogic {
   reveal() { clearTimeout(this.t); this.t = setTimeout(() => window.dvReveal && window.dvReveal(), 30); }
   renderVals() {
     const FAQ = [
-      ['환자가 녹음을 불편해하지 않을까요?', '안내 문구는 "상담과 진료 내용이 기록으로 남고, 원하시면 보여드립니다"입니다. 기록은 환자를 지키는 약속으로 전달되고, 상담실의 D voice 안심병원 카드가 그 약속을 보여줍니다. 통화 연결 시 고지가 먼저 나가고, 모든 기록에 고지 여부가 남습니다.'],
+      ['환자가 녹음을 불편해하지 않을까요?', '안내 문구는 "상담과 진료 내용이 기록으로 남고, 원하시면 보여드립니다"입니다. 상담실에는 D voice 안심병원 카드를 두어 기록 원칙을 안내합니다. 통화 연결 시 고지가 먼저 나가고, 모든 기록에 고지 여부가 남습니다.'],
       ['환자 데이터는 안전한가요?', '수집, 전송, 보관 전 구간을 암호화하고 병원 단위로 분리해 보관합니다. 보관 기간과 삭제 절차는 병원이 정하고, 관리자와 직원 권한이 나뉩니다.'],
       ['직원들이 감시받는다고 싫어하지 않을까요?', '직원이 가장 먼저 반기는 것은 통화 후 메모와 상담일지가 사라지는 것입니다. 응대 점수는 개인을 평가하는 숫자가 아니라, 잘한 통화를 찾아 병원의 응대 기준을 맞추는 데 씁니다. 직원 입장에서는 "잘한 것이 기록으로 남는" 도구입니다.']
     ];
     const o = this.state.open;
-    const pair = a => [a.slice(0, 2), a.slice(2, 4)];
+    const pair = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(a.slice(i, i + 2)); return o; };
     const V = [
         ['먼저 알립니다', '전화·상담·진료가 기록된다는 사실을 시작할 때 고지합니다.'],
         ['권유 이유를 남깁니다', '권유 시술, 견적, 환자의 결정이 상담 기록에 남습니다.'],
@@ -176,10 +176,14 @@ class Component extends DCLogic {
         ['정해진 기간만 보관합니다', '보관 기간과 삭제 절차를 공개합니다.']
       ].map(([b, s], i) => ({ b, s, no: '0' + (i + 1), delay: i * 80 }));
     const S = [
-        ['전 구간 암호화', '수집, 전송, 보관 전 구간 암호화와 병원 단위 데이터 분리'],
-        ['녹음 고지 기록', '모든 콜·상담·진료 기록에 고지 여부가 남음'],
-        ['보관 정책', '보관 기간과 삭제 절차를 병원이 설정하고 공개'],
-        ['권한 분리', '관리자·직원 권한, 관리자 전용 통계와 설정']
+        ['전 구간 TLS 암호화 전송', '원내 녹취 장비 → D voice 서버 → 병원 PC 브라우저까지 TLS'],
+        ['녹취 파일 AES-256 암호화 저장', '파일별 개별 키로 암호화, 키는 원본과 분리 보관'],
+        ['모든 데이터 국내 보관', '국내 AWS 서울 리전 데이터센터에서 관리'],
+        ['HIPAA BAA 체결', '미국 의료정보보호법 기준 업무협약 · 건강정보 사용 제한 · 침해 통지 의무'],
+        ['역할 기반 접근 제어(RBAC)', '계정 역할에 따라 열람 · 삭제 권한 구분, 직원은 삭제 불가'],
+        ['감사 로그 2년 보관', '모든 접속 · 요청을 IP · 접속 기기와 함께 730일 기록'],
+        ['녹음 고지 기록', '모든 콜 · 상담 · 진료 기록에 고지 여부가 남음'],
+        ['보관 정책', '보관 기간과 삭제 절차를 병원이 설정하고 공개']
       ].map(([b, t], i) => ({ b, t, delay: i * 70 }));
     return {
       vowPairs: pair(V), secPairs: pair(S),
@@ -199,10 +203,14 @@ class Component extends DCLogic {
         ['보관 기간과 삭제 절차 공개', '등록']
       ].map(([t, v], i) => ({ t, v, k: '0' + (i + 1), bt: i ? '1px solid #F2F4F6' : 'none' })),
       sec: [
-        ['전 구간 암호화', '수집, 전송, 보관 전 구간 암호화와 병원 단위 데이터 분리'],
-        ['녹음 고지 기록', '모든 콜·상담·진료 기록에 고지 여부가 남음'],
-        ['보관 정책', '보관 기간과 삭제 절차를 병원이 설정하고 공개'],
-        ['권한 분리', '관리자·직원 권한, 관리자 전용 통계와 설정']
+        ['전 구간 TLS 암호화 전송', '원내 녹취 장비 → D voice 서버 → 병원 PC 브라우저까지 TLS'],
+        ['녹취 파일 AES-256 암호화 저장', '파일별 개별 키로 암호화, 키는 원본과 분리 보관'],
+        ['모든 데이터 국내 보관', '국내 AWS 서울 리전 데이터센터에서 관리'],
+        ['HIPAA BAA 체결', '미국 의료정보보호법 기준 업무협약 · 건강정보 사용 제한 · 침해 통지 의무'],
+        ['역할 기반 접근 제어(RBAC)', '계정 역할에 따라 열람 · 삭제 권한 구분, 직원은 삭제 불가'],
+        ['감사 로그 2년 보관', '모든 접속 · 요청을 IP · 접속 기기와 함께 730일 기록'],
+        ['녹음 고지 기록', '모든 콜 · 상담 · 진료 기록에 고지 여부가 남음'],
+        ['보관 정책', '보관 기간과 삭제 절차를 병원이 설정하고 공개']
       ].map(([b, t], i) => ({ b, t, delay: i * 70 })),
       faq: FAQ.map(([q, a], i) => {
         const on = !!o[i];

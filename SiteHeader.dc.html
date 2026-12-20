@@ -130,20 +130,22 @@ class Component extends DCLogic {
     const MENUS = {
       features: {
         pw: 'min(680px, calc(100vw - 48px))', cols: 'minmax(0,0.9fr) minmax(0,1.4fr)', listCols: '1fr 1fr',
-        feat: { href: 'Features.dc.html#summary', k: '3분 요약', t: 'D voice가 병원에 주는 것, 여섯 가지만', d: '진료실 밖에서 무엇이 달라지는지 핵심만 정리했습니다.', cta: '3분 요약 보기' },
+        feat: { href: 'Features.dc.html#summary', k: '3분 요약', t: 'D voice 핵심 기능 여섯 가지', d: '녹취, AI 콜봇, 카카오 콜백부터 마케팅 분석까지 3분 만에 봅니다.', cta: '3분 요약 보기' },
         items: [
-          ['대시보드', '출근하고 30초, 어젯밤과 오늘', 'Features.dc.html#f-dash'],
-          ['콜레코드', '다시 듣지 않아도 아는 통화', 'Features.dc.html#f-call'],
-          ['상담레코드', '실장이 바뀌어도 남는 상담', 'Features.dc.html#f-cons'],
-          ['진료레코드', '진료와 함께 끝나는 차트 초안', 'Features.dc.html#f-visit'],
-          ['마케팅 분석', '광고비가 전화로 돌아온 채널', 'Features.dc.html#f-mkt'],
-          ['운영 관리', '환자·직원·회선까지 한 화면', 'Features.dc.html#f-ops']
+          ['대시보드', '오늘 건수 · 부재중 · 클레임 알림', 'Features.dc.html#f-dash'],
+          ['콜레코드', '통화 녹음 · 전사 · 통화 요약', 'Features.dc.html#f-call'],
+          ['AI 콜봇', '점심 · 야간 전화 응대와 예약 접수', 'Features.dc.html#f-bot'],
+          ['카카오 콜백', '통화 후 알림톡 자동 발송', 'Features.dc.html#f-kakao'],
+          ['상담레코드', '상담 녹음을 CRM 양식 메모로', 'Features.dc.html#f-cons'],
+          ['진료레코드', '진료 녹음을 SOAP 차트 초안으로', 'Features.dc.html#f-visit'],
+          ['마케팅 분석', '통화 속 유입 채널 통계', 'Features.dc.html#f-mkt'],
+          ['운영 관리', '환자 목록 · 직원별 CS 점수', 'Features.dc.html#f-ops']
         ]
       },
       insights: {
         pw: '320px', cols: '1fr', listCols: '1fr',
         items: [
-          ['도입 사례', '진료실 밖이 보이기 시작한 병원들', 'Cases.dc.html'],
+          ['도입 사례', '진료과별 도입 사례와 인터뷰', 'Cases.dc.html'],
           ['뉴스', '언론 보도와 D voice 소식', 'Insights.dc.html#news'],
           ['블로그', '병원 운영에 관한 글', 'Insights.dc.html#blog']
         ]

@@ -293,7 +293,7 @@ class DvUi extends HTMLElement{
     this.clear();this.ro&&this.ro.disconnect();this.shown=false;this.onShow=null;
     this.shadowRoot.innerHTML=`<style>${CSS}</style><div id="r"></div>`;
     const r=this.shadowRoot.getElementById('r');
-    const fn=this['s_'+scr.replace(/-/g,'_')];if(fn)fn.call(this,r,window.DV);
+    const fn=this['s_'+scr.replace(/-/g,'_')];if(fn)fn.call(this,r,window.DV);else if(scr.indexOf('real-')===0)this.realFrame(r,{page:scr.slice(5),w:+this.getAttribute('w')||1280,h:+this.getAttribute('h')||820,cls:'solo'});
     if(this.vis&&this.onShow){this.shown=true;this.onShow();}
   }
   $(s,r){return (r||this.shadowRoot).querySelector(s);}
@@ -340,6 +340,10 @@ class DvUi extends HTMLElement{
     go(0);
     if(list.length>1)this.every(opts.ms||8000,()=>go((cur+1)%list.length));
   }
+
+  s_kakao(r){r.innerHTML=`<div class="kk" style="height:100%;min-height:440px;background:linear-gradient(160deg,#F3F6FF 0%,#E9EEFB 100%);display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:28px;font-size:12.5px;line-height:1.6">
+<div style="width:170px;border-radius:28px;background:#1E2430;padding:24px 16px 20px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 30px 60px -30px rgba(16,32,58,.55)"><span style="font-size:11.5px;color:rgba(255,255,255,.6)">통화 종료 · 부재중</span><span style="width:52px;height:52px;border-radius:50%;background:#3A4252;display:flex;align-items:center;justify-content:center;margin-top:6px"><svg width="24" height="24" viewBox="0 0 24 24" fill="#C9D1E0" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6z"></path></svg></span><b style="font-size:16px;margin-top:4px">김서연</b><span style="font-size:11.5px;color:rgba(255,255,255,.75)">010-2841-5567</span><span style="margin-top:10px;font-size:11px;font-weight:700;color:#8FB0FF">바로 자동 발송 →</span></div>
+<div style="width:260px;border-radius:22px;background:#B2C7DA;padding:14px 12px;box-shadow:0 30px 60px -30px rgba(16,32,58,.45);color:#191F28"><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px"><span style="width:26px;height:26px;border-radius:9px;background:#0A1434;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">D</span><b style="font-size:12.5px">디보이스 의원</b></div><div style="background:#fff;border-radius:13px;overflow:hidden"><div style="background:#FEE500;padding:7px 11px;font-size:11.5px;font-weight:700">알림톡 도착</div><div style="padding:11px 12px;display:flex;flex-direction:column;gap:6px"><span>안녕하세요, 디보이스 의원입니다. 방금 전화를 받지 못해 진료시간과 오시는 길을 안내드립니다.</span><span><b>진료시간</b><br>평일 09:30 ~ 18:30 · 토 09:30 ~ 13:00</span><span><b>대표전화</b> 02-123-4567</span><span style="display:grid;gap:5px;margin-top:3px"><i style="font-style:normal;text-align:center;padding:6px;border-radius:8px;background:#F2F3F5;font-weight:600">오시는 길</i><i style="font-style:normal;text-align:center;padding:6px;border-radius:8px;background:#F2F3F5;font-weight:600">예약하기</i></span></div></div></div></div>`;}
 
   s_real(r){
     const pg=this.getAttribute('page')||'dashboard',cy=this.getAttribute('cycle');
