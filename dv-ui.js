@@ -222,6 +222,12 @@ circle.seg{transition:opacity .3s,stroke-width .3s}
 button.ani{display:block;width:100%;border:0;background:transparent;text-align:left;font:inherit;cursor:default}
 .app-nav .logo img{height:18px;width:auto;display:block}
 .happ{position:relative;zoom:1.1}
+.rapp{position:relative;overflow:hidden;background:#F5F8FD}
+.rapp.hero{height:min(600px,calc(100vh - 200px));min-height:460px}
+.rapp.solo{height:560px}
+.rf{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .26s ease;background:#F5F8FD}
+.rf.on{opacity:1}
+.rapp .toasts{top:64px}
 .happ .app{height:min(560px,calc(100vh - 230px));min-height:440px}
 .happ .ani{cursor:pointer;transition:background .2s,color .2s}.happ .ani:not(.on):hover{background:var(--mist);color:var(--ink)}
 .happ .app-main{animation:hsw .5s cubic-bezier(.22,1,.36,1)}
@@ -255,7 +261,7 @@ const NAV=['대시보드','환자목록','콜레코드','상담레코드','진�
 const shell=(el,active,title,sub,body)=>{el.className='app';el.innerHTML=`<aside class="app-nav"><div class="logo"><img src="${(window.__resources&&window.__resources.dvLogo)||'assets/dvoice-logo.svg'}" alt="D voice"></div>${NAV.map(n=>`<button type="button" class="ani ${n===active?'on':''}" data-nav="${n}" tabindex="-1">${n}</button>`).join('')}<div class="app-rec"><span>상담 녹음 →</span><span>진료 녹음 →</span></div></aside><div class="app-main"><div class="app-top"><b>${esc(title)}</b><small>${esc(sub)}</small><span class="who">로봇컴 의원 · 실장 김하늘</span></div><div class="app-body">${body}</div></div>`;return el;};
 
 class DvUi extends HTMLElement{
-  static get observedAttributes(){return['screen','frag','bare','tone'];}
+  static get observedAttributes(){return['screen','frag','bare','tone','page','cycle'];}
   constructor(){super();this.attachShadow({mode:'open'});this.timers=[];this.vis=false;this.hover=false;this.idle=0;}
   get active(){return this.vis&&!this.hover&&Date.now()>this.idle;}
   connectedCallback(){
@@ -266,7 +272,7 @@ class DvUi extends HTMLElement{
     this.addEventListener('pointerdown',()=>{this.idle=Date.now()+6000;});
     this.render();
   }
-  disconnectedCallback(){this.clear();this.io&&this.io.disconnect();}
+  disconnectedCallback(){this.clear();this.io&&this.io.disconnect();this.ro&&this.ro.disconnect();}
   attributeChangedCallback(){if(this.isConnected)this.render();}
   clear(){this.timers.forEach(clearInterval);this.timers=[];}
   seq(){
@@ -282,9 +288,9 @@ class DvUi extends HTMLElement{
   render(){
     const scr=this.getAttribute('screen');if(!scr)return;
     if(!window.DV){setTimeout(()=>this.render(),60);return;}
-    const key=scr+(this.getAttribute('frag')||'')+(this.hasAttribute('bare')?'b':'')+(this.getAttribute('tone')||'');if(this._key===key)return;
+    const key=scr+(this.getAttribute('page')||'')+(this.getAttribute('cycle')||'')+(this.getAttribute('frag')||'')+(this.hasAttribute('bare')?'b':'')+(this.getAttribute('tone')||'');if(this._key===key)return;
     this._key=key;
-    this.clear();this.shown=false;this.onShow=null;
+    this.clear();this.ro&&this.ro.disconnect();this.shown=false;this.onShow=null;
     this.shadowRoot.innerHTML=`<style>${CSS}</style><div id="r"></div>`;
     const r=this.shadowRoot.getElementById('r');
     const fn=this['s_'+scr.replace(/-/g,'_')];if(fn)fn.call(this,r,window.DV);
@@ -294,7 +300,7 @@ class DvUi extends HTMLElement{
   $$(s,r){return Array.from((r||this.shadowRoot).querySelectorAll(s));}
 
   s_live(r,D){
-    r.innerHTML=`<div class="live" aria-label="진료실 밖 실시간 화면 예시"><div class="live-h"><b><span class="pulse" aria-hidden="true"></span>지금 진료실 밖에서</b><span>오늘 · 예시 데이터</span></div><div class="counters"><div><span>수신</span><b id="c-in">0</b></div><div class="warn"><span>부재중</span><b id="c-miss">0</b></div><div class="bad"><span>클레임 유의</span><b id="c-bad">0</b></div><div><span>상담</span><b id="c-cons">0</b></div><div><span>진료</span><b id="c-visit">0</b></div></div><ul class="feed" id="feed" aria-live="off"></ul><div class="live-f"><span class="sample">화면 예시 · 제품의 대시보드·콜레코드 구성 참고</span><a class="link-arrow" href="#/summary" style="font-size:13px">3분 요약 보기 →</a></div></div>`;
+    r.innerHTML=`<div class="live" aria-label="오늘 병원 전화 현황 예시"><div class="live-h"><b><span class="pulse" aria-hidden="true"></span>오늘 병원 전화 현황</b><span>오늘 · 예시 데이터</span></div><div class="counters"><div><span>수신</span><b id="c-in">0</b></div><div class="warn"><span>부재중</span><b id="c-miss">0</b></div><div class="bad"><span>클레임 유의</span><b id="c-bad">0</b></div><div><span>상담</span><b id="c-cons">0</b></div><div><span>진료</span><b id="c-visit">0</b></div></div><ul class="feed" id="feed" aria-live="off"></ul><div class="live-f"><span class="sample">화면 예시 · 제품의 대시보드·콜레코드 구성 참고</span><a class="link-arrow" href="#/summary" style="font-size:13px">3분 요약 보기 →</a></div></div>`;
     const el=this.$('#feed');const ICON={call:'콜',miss:'!',cons:'상',visit:'진'};
     const row=(e,t,isNew)=>`<li class="${isNew?'new':''}"><span class="t">${esc(t)}</span><span class="ic ${e.type}" aria-hidden="true">${ICON[e.type]}</span><span class="tx"><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></span><span class="chip ${e.chip[1]}">${esc(e.chip[0])}</span></li>`;
     D.feed.slice(0,5).forEach(e=>el.insertAdjacentHTML('beforeend',row(e,e.t)));
@@ -314,22 +320,43 @@ class DvUi extends HTMLElement{
     this.onShow=()=>{this.timers.push(setTimeout(()=>{if(!this.hasAttribute('data-manual'))this.start();},600));};
   }
 
+  /* 실제 제품 UI(서비스 소개서와 같은 목업, mock/*.html)를 iframe으로 띄운다.
+     page: 첫 화면, cycle: 쉼표로 이어 쓴 자동 순환 목록, w: 설계 폭(px) */
+  realFrame(r,opts){
+    const AV=['dashboard','patients','call-records','ai-call-records','marketing','members','call-record-detail','client-detail','members-report','consult-inflow-report','app-recording','claim-alert-dialog'];
+    const W=opts.w||1480,list=opts.cycle||[opts.page];
+    r.innerHTML=`<div class="rapp ${opts.cls||''}"><iframe class="rf" title="D voice 제품 화면" scrolling="no" tabindex="-1"></iframe>${opts.extra||''}</div>`;
+    const box=this.$('.rapp'),f=this.$('.rf');let cur=0,ready=false;
+    const fit=()=>{const w=box.clientWidth;if(opts.h&&w){const hh=Math.round(w*opts.h/W);if(Math.abs(box.clientHeight-hh)>1)box.style.height=hh+'px';}const h=box.clientHeight;if(!w||!h)return;const sc=w/W;f.style.width=W+'px';f.style.height=(h/sc)+'px';f.style.transform=`scale(${sc})`;};
+    const hook=()=>{let d;try{d=f.contentDocument;}catch(e){return;}if(!d||!d.body)return;
+      d.documentElement.style.overflow='hidden';
+      d.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const href=(a.getAttribute('href')||'').replace(/^.*\//,'').replace('.html','');
+        const i=list.indexOf(href);this.idle=Date.now()+15000;if(i>=0)go(i);else if(AV.includes(href))load(href);},true);
+      f.classList.add('on');};
+    const load=pg=>{f.classList.toggle('on',false);setTimeout(()=>{f.src='mock/'+pg+'.html';},ready?260:0);ready=true;};
+    const go=i=>{cur=i;load(list[i]);};
+    f.addEventListener('load',hook);
+    this.ro=new ResizeObserver(fit);this.ro.observe(box);fit();
+    go(0);
+    if(list.length>1)this.every(opts.ms||8000,()=>go((cur+1)%list.length));
+  }
+
+  s_real(r){
+    const pg=this.getAttribute('page')||'dashboard',cy=this.getAttribute('cycle');
+    this.realFrame(r,{page:pg,cycle:cy?cy.split(','):null,w:+this.getAttribute('w')||1280,h:+this.getAttribute('h')||820,cls:'solo'});
+  }
+
   s_app(r,D){
-    const MAP=[['대시보드','mk_dash'],['환자목록','mk_client'],['콜레코드','mk_call'],['상담레코드','mk_cons'],['진료레코드','mk_visit'],['마케팅 분석','mk_mkt']];
-    r.innerHTML='<div class="happ"><div id="hv"></div><div class="toasts" id="tst" aria-hidden="true"><div class="tsum"><span>오늘 · 실시간</span><b id="tsn">총 수신 32 · 부재중 <em>6</em></b></div></div></div>';
-    const hv=this.$('#hv'),ts=this.$('#tst');let cur=0,base=0;
-    const show=i=>{this.timers.splice(base).forEach(clearInterval);cur=i;this.onShow=null;hv.className='';this['s_'+MAP[i][1]](hv,D);this.seq();if(this.onShow)this.onShow();};
-    hv.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const i=MAP.findIndex(m=>m[0]===b.dataset.nav);if(i<0)return;this.idle=Date.now()+15000;if(i!==cur)show(i);});
-    const T=[['#3D6FE3','콜','통화중','김○○ (14560)','재진 · 예약 변경 문의'],['#E08A1E','!','부재중 → 회신 대기','010-****-0123','신규 · 비용 문의'],['#12A26B','상','상담 녹음 시작','상담실 2 · 이서준 실장','울쎄라 · 필러 상담'],['#F04452','!','클레임 유의','접수 대기 불만 감지','응대 점수 4 · 원장님께 알림'],['#3D6FE3','콜','통화 종료 · 요약 완료','박○○ (10201)','예약 10/16 14:00 확정']];
-    let ti=0,calls=32,miss=6;
+    this.realFrame(r,{cycle:['dashboard','call-records','ai-call-records','patients','marketing','members'],w:1320,cls:'hero',
+      extra:'<div class="toasts" id="tst" aria-hidden="true"><div class="tsum"><span>오늘 · 실시간</span><b id="tsn">총 수신 105 · 부재중 <em>6</em></b></div></div>'});
+    const ts=this.$('#tst');
+    const T=[['#3D6FE3','콜','통화중','김서연 (102841)','재진 · 예약 변경 문의'],['#E08A1E','!','부재중 → 카카오 알림톡 발송','010-****-0123','진료시간 · 오시는 길 안내'],['#7A5AF8','AI','AI 콜봇 응대 · 점심시간','010-****-4471','예약 접수 완료 · 요약 저장'],['#12A26B','상','상담 녹음 시작','상담실 2 · 이서준 실장','울쎄라 · 필러 상담'],['#F04452','!','클레임 유의','접수 대기 불만 감지','응대 점수 4 · 원장님께 알림']];
+    let ti=0,calls=105,miss=6;
     const push=()=>{const t=T[ti++%T.length],el=document.createElement('div');el.className='tst';el.innerHTML=`<i style="background:${t[0]}">${t[1]}</i><span class="k" style="color:${t[0]}">${t[2]}</span><b>${t[3]}</b><span>${t[4]}</span>`;ts.appendChild(el);
-      if(t[2].startsWith('통화중'))calls++;if(t[2].startsWith('부재중'))miss++;this.$('#tsn').innerHTML=`총 수신 ${calls} · 부재중 <em>${miss}</em>`;
-      const all=this.$$('.tst:not(.out)',ts);if(all.length>2){const o=all[0];o.classList.add('out');setTimeout(()=>o.remove(),400);}};
+      if(t[2].startsWith('통화중')||t[2].startsWith('AI'))calls++;if(t[2].startsWith('부재중'))miss++;this.$('#tsn').innerHTML=`총 수신 ${calls} · 부재중 <em>${miss}</em>`;
+      const all=this.$$('.tst:not(.out)',ts);if(all.length>2){const o=all[0];o.classList.add('out');setTimeout(()=>o.parentNode&&o.parentNode.removeChild(o),400);}};
     this.timers.push(setTimeout(push,900),setTimeout(push,2200));
     this.every(3600,push);
-    this.every(8000,()=>show((cur+1)%MAP.length));
-    base=this.timers.length;
-    show(0);
   }
 
   s_loop(r){
