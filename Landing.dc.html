@@ -52,10 +52,11 @@ input[type=number]{-moz-appearance:textfield;}
     <div ref="{{ topInRef }}" style="height:100%;display:flex;align-items:center;gap:clamp(32px,4vw,72px);padding:64px 0 0 max(24px, calc((100vw - 1180px) / 2));transform-origin:50% 30%;will-change:transform;">
       <span aria-hidden="true" style="position:absolute;right:-10vw;top:10vh;width:70vw;height:80vh;border-radius:50%;background:radial-gradient(closest-side,rgba(43,69,212,0.08),rgba(43,69,212,0));pointer-events:none;"></span>
       <div style="position:relative;flex:0 0 min(440px,36vw);min-width:0;display:flex;flex-direction:column;align-items:flex-start;">
-        <div data-reveal="" style="font-size:16px;font-weight:600;color:#2B45D4;">D voice · 병·의원 녹취 · AI 콜봇 · 카카오 콜백</div>
+        <div data-reveal="" style="font-size:16px;font-weight:600;color:#2B45D4;">병·의원 AI 통화 기록 솔루션, D voice</div>
         <h1 data-reveal="" data-delay="80" style="margin:18px 0 0;font-size:clamp(36px,4.2vw,58px);line-height:1.22;font-weight:700;letter-spacing:-0.035em;color:#191F28;"><span style="display:block;">전화 · 상담 · 진료,</span><span style="display:block;color:#2B45D4;">AI가 기록해요</span></h1>
-        <p data-reveal="" data-delay="160" style="margin:24px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#4E5968;text-wrap:pretty;">통신사와 상관없이 모든 통화를 녹음하고 전사해요. 못 받은 전화는 AI 콜봇과 카카오 알림톡이 대신 응대하고, 상담·진료는 병원 차트 양식 그대로 정리돼요.</p>
-        <div data-reveal="" data-delay="240" style="margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;">
+        <p data-reveal="" data-delay="160" style="margin:24px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#4E5968;text-wrap:pretty;">병원 전화와 상담 · 진료 대화를 녹음하고, AI가 요약과 차트 초안까지 만들어요.</p>
+        <ul data-reveal="" data-delay="200" aria-label="D voice 서비스" style="margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;width:100%;"><li style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F7F8FA;"><span style="flex:none;width:32px;height:32px;border-radius:10px;background:#2B45D4;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">녹</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0;"><b style="font-size:15px;font-weight:700;color:#191F28;">녹취 솔루션</b><span style="font-size:13.5px;color:#6B7684;">모든 통화 · 상담 · 진료 녹음, AI 요약</span></span></li><li style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F7F8FA;"><span style="flex:none;width:32px;height:32px;border-radius:10px;background:#7A5AF8;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">AI</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0;"><b style="font-size:15px;font-weight:700;color:#191F28;">AI 콜봇</b><span style="font-size:13.5px;color:#6B7684;">못 받은 전화를 24시간 자동 응대</span></span></li><li style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F7F8FA;"><span style="flex:none;width:32px;height:32px;border-radius:10px;background:#D9A400;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">톡</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0;"><b style="font-size:15px;font-weight:700;color:#191F28;">카카오 콜백</b><span style="font-size:13.5px;color:#6B7684;">통화 후 알림톡 자동 발송</span></span></li></ul>
+        <div data-reveal="" data-delay="240" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;">
           <a href="Contact.dc.html" style-hover="translate:0 -2px;filter:brightness(1.06);" style="height:56px;padding:0 22px 0 26px;display:flex;align-items:center;gap:8px;border-radius:16px;background:#2B45D4;color:#fff;font-weight:600;font-size:17px;transition:translate 260ms cubic-bezier(0.22,1,0.36,1),filter 260ms,box-shadow 260ms;" style-active="transform:scale(0.97);">2주 콜 진단 신청<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           <a href="Features.dc.html#summary" style-hover="background:#EEF0F3;color:#191F28;" style="height:56px;padding:0 22px;display:flex;align-items:center;border-radius:16px;background:#F7F8FA;color:#4E5968;font-weight:600;font-size:17px;transition:background 200ms,color 200ms;" style-active="transform:scale(0.97);">3분 요약 보기</a>
         </div>
@@ -215,8 +216,8 @@ input[type=number]{-moz-appearance:textfield;}
     <div style="position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:84px 24px 64px;overflow:hidden;">
     <div ref="{{ quizWrapRef }}" style="width:100%;max-width:1120px;display:flex;flex-wrap:wrap;gap:clamp(24px,6vw,96px);align-items:center;">
       <div ref="{{ quizLeftRef }}" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px;">
-        <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">원장님께 여쭙니다</div>
-        <h2 data-split="" style="margin:0;font-size:clamp(26px,4vw,46px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">이 여섯 가지 질문에 바로 답할 수 있나요?</h2>
+        <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">대시보드로 바로 확인</div>
+        <h2 data-split="" style="margin:0;font-size:clamp(26px,4vw,46px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">D voice를 쓰면 바로 답이 나오는 여섯 가지 질문</h2>
         <p ref="{{ quizDescRef }}" data-reveal="" data-delay="200" style="margin:0;font-size:17px;line-height:1.7;color:#4E5968;">진료를 잘하는 것과 병원 운영을 잘하는 건 다른 문제예요. "모른다"를 누르면 D voice에서 그 답을 어디서 보는지 알려드려요.</p>
         <div data-reveal="" data-delay="280" style="display:flex;align-items:center;gap:12px;margin-top:8px;">
           <span style="font-size:14px;font-weight:600;color:#191F28;font-variant-numeric:tabular-nums;white-space:nowrap;">{{ qStep }} / 6</span>
@@ -329,7 +330,7 @@ input[type=number]{-moz-appearance:textfield;}
   <section id="manage" ref="{{ loopSecRef }}" style="position:relative;height:calc(100vh + 300vh);">
     <div style="position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:84px 24px 40px;overflow:hidden;">
       <div style="width:100%;max-width:1120px;">
-        <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">전화와 상담</div>
+        <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">응대 관리 · 직원 통계</div>
         <h2 data-split="" style="margin:12px 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">불만 원인을 찾고, 응대 기준을 숫자로 관리해요</h2>
         <p ref="{{ loopDescRef }}" data-reveal="" data-delay="200" style="margin:16px 0 0;font-size:17px;line-height:1.7;color:#4E5968;max-width:720px;">원장님이 가장 통제하기 어려운 건 데스크의 전화와 상담실의 대화예요. D voice는 통화마다 태그와 응대 점수를 붙여, 불만 원인과 잘한 응대를 찾고 개선 전후를 숫자로 비교해요.</p>
         <div ref="{{ loopRef }}" data-reveal="" style="margin-top:40px;">
@@ -363,7 +364,7 @@ input[type=number]{-moz-appearance:textfield;}
     <div style="position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:84px 24px 40px;overflow:hidden;">
       <div style="width:100%;max-width:1120px;display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,80px);align-items:center;">
         <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;">
-          <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">환자 이해</div>
+          <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">마케팅 분석</div>
           <h2 data-split="" style="margin:14px 0 0;font-size:clamp(26px,3.6vw,42px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">통화 속 유입 경로와 관심 시술을 채널별 통계로</h2>
           <p ref="{{ insDescRef }}" data-reveal="" data-delay="200" style="margin:16px 0 0;font-size:17px;line-height:1.7;color:#4E5968;">"홈페이지 보고 전화드렸어요" 같은 환자의 말로 유입 채널을 집계하고, 상담에서 나온 시술과 불만 내용을 함께 모아요.</p>
           <div style="margin-top:28px;display:flex;flex-direction:column;gap:4px;">
@@ -525,7 +526,7 @@ input[type=number]{-moz-appearance:textfield;}
 
   <section id="visit" style="padding:140px 24px;display:flex;justify-content:center;background:linear-gradient(180deg,#FFFFFF 0%,#F7F8FA 20%,#F7F8FA 80%,#FFFFFF 100%);">
     <div style="width:100%;max-width:1120px;">
-      <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">진료</div>
+      <div data-reveal="" style="font-size:17px;font-weight:600;color:#2B45D4;">진료레코드 · SOAP 차트</div>
       <h2 data-split="" style="margin:14px 0 0;font-size:clamp(30px,4.4vw,48px);line-height:1.35;font-weight:700;letter-spacing:-0.03em;">진료 녹음이 끝나면, EMR 양식 그대로 SOAP 차트 초안이 나와요</h2>
       <p data-reveal="" data-delay="200" style="margin:20px 0 0;font-size:18px;line-height:1.7;color:#4E5968;max-width:720px;">환자와 나눈 대화가 S·O·A·P 차트 초안으로 정리돼요. 원장님은 환자를 보고 확인만 하면 돼요. 차트의 한 줄을 누르면 그 줄이 대화의 어디서 왔는지 보여요.</p>
       <div data-reveal="" style="margin-top:56px;">
@@ -762,7 +763,7 @@ class Component extends DCLogic {
     this.repI = ((this.repI ?? -1) + 1) % R.length; const x = R[this.repI];
     if (this.cta3d) { this.cta3d.setDisplay({ label: x[0], main: x[1], unit: x[2], sub: '2주 콜 진단 리포트 · A피부과 · 09.01 ~ 09.14' }); this.cta3d.press('='); }
   }
-  tocList() { return [['calc','놓친 전화 계산기'],['promise','D voice가 하는 일'],['services','서비스 구성'],['check','여섯 가지 질문'],['points','3분 요약'],['day','업무 변화'],['manage','전화와 상담'],['callrec','콜레코드'],['insight','환자 이해'],['story','도입 사례'],['cases-h','도입 인터뷰'],['visit','진료'],['safe-home','안심병원'],['start','시작하기'],['faq','자주 묻는 질문']]; }
+  tocList() { return [['calc','놓친 전화 계산기'],['promise','D voice가 하는 일'],['services','서비스 구성'],['check','바로 확인'],['points','3분 요약'],['day','업무 변화'],['manage','응대 관리'],['callrec','콜레코드'],['insight','마케팅 분석'],['story','도입 사례'],['cases-h','도입 인터뷰'],['visit','진료'],['safe-home','안심병원'],['start','시작하기'],['faq','자주 묻는 질문']]; }
   countTo(target, dur) {
     const from = { ...this.shown }, t0 = performance.now();
     cancelAnimationFrame(this.countRaf);
